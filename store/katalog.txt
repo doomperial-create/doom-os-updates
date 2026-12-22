@@ -1,12 +1,43 @@
 doom-store 1
+app=chrome
+name=Chrome (Google)
+version=1.0
+kind=link
+cat=Internet
+color=#4285F4
+desc=Das echte Chrome läuft nur unter Windows, macOS und Linux. Diese App öffnet Google im Doom Browser.
+icon=icon.svg 579 adb11e952b16cd86d88d96f9d9b03c3c3c9b0cc0ec2b26d41dabb727c9c07183
+url=https://www.google.com/
+end
+app=claude
+name=Claude
+version=1.0
+kind=link
+cat=Werkzeuge
+color=#D97757
+desc=Öffnet claude.ai im Doom Browser. Die Seite braucht sehr moderne Technik, Anmelden klappt vielleicht noch nicht.
+icon=icon.svg 580 75e782889316959b4394e301a2b6a38c1b34ac74ee1a9ed1944175b825a228aa
+url=https://claude.ai/
+end
+app=cmatrix
+name=cmatrix
+version=1.0
+kind=programm
+cat=Spiele
+color=#15803D
+desc=Grüne Zeichen regnen wie im Film durch die Konsole. Mit einer beliebigen Taste beenden.
+file=cmatrix.elf 9800 9974320d5fcc755fafd74f2eda2ccd24a38bf024331e0846e0b0cb0b87deffc6
+icon=icon.svg 547 4ce5edb88269e8fa3353f8826af1f115d9c2b52400b57628a8f84746629b06f2
+end
 app=drei-gewinnt
 name=Drei gewinnt
 version=1.0
 kind=web
 cat=Spiele
 color=#DC2626
-desc=Kreis gegen Kreuz auf neun Feldern - gegen einen Computer, der nie schlaeft.
+desc=Kreis gegen Kreuz auf neun Feldern - gegen einen Computer, der nie schläft.
 file=index.html 3519 eb9fcefcf45a2a526dcc8baa4732397613f871bae3b7a884ecc93f8d1a8491e2
+icon=icon.svg 670 8eabc89bc4e4621a61043922d2d0a44c279de9ccc242e2996265dba35fe0c63d
 end
 app=kalender
 name=Kalender
@@ -14,8 +45,9 @@ version=1.0
 kind=programm
 cat=Werkzeuge
 color=#0D9488
-desc=Konsolen-Programm: Monatskalender mit Feiertagen. Mit n und v blaetterst du durch die Monate.
+desc=Konsolen-Programm: Monatskalender mit Feiertagen. Mit n und v blätterst du durch die Monate.
 file=kalender.elf 10752 02d3d425670e875e1559f9961bfa9768c33d9b4f05087cb9373ababe1a91a46f
+icon=icon.svg 760 33e2f468947c9cdf60ed9c1516efeedd16b3715efcfae82fe3806317c624d479
 end
 app=merkspiel
 name=Merkspiel
@@ -23,8 +55,9 @@ version=1.0
 kind=web
 cat=Spiele
 color=#7C3AED
-desc=Finde alle Paare unter 16 verdeckten Karten - mit moeglichst wenigen Zuegen.
+desc=Finde alle Paare unter 16 verdeckten Karten - mit möglichst wenigen Zügen.
 file=index.html 2505 01de95b4096cc0946c92d150dc3ce8cd5d77697f2d5ceb7dfb716526e3de1434
+icon=icon.svg 569 2388e15702f60a82fefc134b44736d41d975a28c18420cd5518bb9a9513ae3a8
 end
 app=notizen
 name=Notizen
@@ -34,6 +67,7 @@ cat=Werkzeuge
 color=#CA8A04
 desc=Schnelle Notizen und Aufgaben. Bleiben auch nach dem Neustart gespeichert.
 file=index.html 2122 153a02bf3a421e770e773a0a97cf0ab90d76c53dacbd3291a2db65285a563234
+icon=icon.svg 519 002dd8cef57305d41013f465a3c89259f7ab86f2899fef490fe419ba2228550a
 end
 app=rechner-plus
 name=Rechner Plus
@@ -41,9 +75,50 @@ version=1.0
 kind=web
 cat=Werkzeuge
 color=#2563EB
-desc=Taschenrechner mit grossen Tasten, Prozent, Quadrat und Verlauf.
+desc=Taschenrechner mit großen Tasten, Prozent, Quadrat und Verlauf.
 file=index.html 942 3490039b6a5229eb1d39f5f26f6cc63452856609c104206213327d59f32f5191
 file=rechner.js 2798 8fe958166cd7e4c802ca7713cccc8e699d5eab533ccd4004396381c08ffad2ac
+icon=icon.svg 678 78ad8c9227d348c09826fce3ce3566584c6fb91f0ef54fc4d23eb03e0e249ef5
+end
+app=sl
+name=sl (Dampflok)
+version=1.0
+kind=programm
+cat=Spiele
+color=#475569
+desc=Wer ls tippen will und sich vertippt, bekommt eine Dampflok. Danach in der Konsole einfach sl eingeben.
+file=sl.elf 11376 72da4c3585855d916c88270f7bad66d2b930fdc2083da2c9c47ca45641022749
+icon=icon.svg 691 28c8d6a0bb5ee98841bcd9dfb7526ce0f436d83ef08be62e589ffe27e620105a
+end
+app=snake
+name=Snake
+version=1.0
+kind=programm
+cat=Spiele
+color=#16A34A
+desc=Der Klassiker in der Konsole: Steuere die Schlange mit WASD und friss die roten Punkte.
+file=snake.elf 9976 224c0575f3ed8230d6970c1ce4b3e7b2232165030fbf874a6926b5e0684cc9cb
+icon=icon.svg 559 9db95fce10e8e9a3187d4cecaa537a99b874d34397236039117f85675ee33574
+end
+app=spotify
+name=Spotify
+version=1.0
+kind=link
+cat=Musik
+color=#1DB954
+desc=Öffnet die Spotify-Webseite im Doom Browser. Musik abspielen geht noch nicht: DOOM OS hat noch keinen Ton.
+icon=icon.svg 519 c2f425c187c42fa544df53ca00d86f183de1bcdf6c3253923da1075e92d1e849
+url=https://open.spotify.com/
+end
+app=steam
+name=Steam
+version=1.0
+kind=link
+cat=Spiele
+color=#1B2838
+desc=Öffnet den Steam-Shop im Doom Browser. Spiele starten geht nicht, sie sind für Windows und Linux gebaut.
+icon=icon.svg 606 0de38fa8aefb345d367f485f9c0240b255549afaec4f0be00a3c9752bdbbf990
+url=https://store.steampowered.com/
 end
 app=stoppuhr
 name=Stoppuhr
@@ -51,8 +126,9 @@ version=1.0
 kind=web
 cat=Werkzeuge
 color=#0891B2
-desc=Stoppuhr mit Rundenzeiten und ein Countdown-Timer fuer die Kueche.
+desc=Stoppuhr mit Rundenzeiten und ein Countdown-Timer für die Küche.
 file=index.html 2918 502a330a76d2112a75198642e66b227bcdd22b6d4aa57a8f1a9575073a405d55
+icon=icon.svg 586 c1a537c8c53bb103d8004eb968b257843fddc68101e04e671eb342c3b1ec0472
 end
 app=zahlenraten
 name=Zahlenraten
@@ -62,6 +138,7 @@ cat=Spiele
 color=#EA580C
 desc=Konsolen-Spiel: Errate die geheime Zahl zwischen 1 und 100 mit Tipps.
 file=zahlenraten.elf 10056 37e5c1d7a164818084a332cdd58caa34afe5674d128cfbbc6c3aff5111a3af27
+icon=icon.svg 475 dbba7ef43d743cbe36bf459c1178717c8073b0fb8fcd854b52a05f8bc1a50587
 end
 app=zufall
 name=Zufall
@@ -69,7 +146,8 @@ version=1.0
 kind=web
 cat=Spiele
 color=#16A34A
-desc=Wuerfeln, Muenze werfen, Zufallszahl ziehen oder jemanden aus einer Liste auslosen.
+desc=Würfeln, Münze werfen, Zufallszahl ziehen oder jemanden aus einer Liste auslosen.
 file=index.html 1616 acfd64265033ef480c47dcb59e923df94edf35f1e7850197cf8b67804985cbc4
+icon=icon.svg 564 b990c8a616f10cc2d39ffc9dad20c1e4fd4840dc4c64ae51bba8b8a72f7269ce
 end
-sig=eb9ae42b6b9245b6031676cb0bbafd8610f830a6efedda697d95584c4500756e0793895ae97780649e128875a6617c3e97c3cf22aaa198b5d04cb81fa888e109
+sig=fcffceff7ada5304a16fb7098e51c82023331bbb31f1807b4918bddd2dcac3e5bb382968cfc1c5ec585b190fb0488e0bf41c221ccd56751ab09bedad364c1e0a
