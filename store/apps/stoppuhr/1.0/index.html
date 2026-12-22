@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Stoppuhr</title>
+<style>
+body { max-width: 560px; margin: 0 auto; }
+h1 { color: #0e7490; text-align: center; }
+.uhr { background: #ecfeff; text-align: center; font-size: 34px; padding: 14px; color: #164e63; }
+.knoepfe { text-align: center; }
+h2 { color: #0e7490; }
+</style></head>
+<body>
+<h1>Stoppuhr</h1>
+<div class="uhr" id="sw">00:00,0</div>
+<p class="knoepfe"><button id="start">Start</button> <button id="runde">Runde</button> <button id="reset">Zur&uuml;cksetzen</button></p>
+<ol id="runden"></ol>
+<h2>Countdown</h2>
+<div class="uhr" id="cd">05:00</div>
+<p class="knoepfe"><button data-m="-1">-1 Min</button> <button data-m="1">+1 Min</button> <button data-m="5">+5 Min</button> <button id="cdstart">Start</button></p>
+<script>
+const $ = id => document.getElementById(id);
+function fmt(ms, zehntel) {
+  const t = Math.floor(ms / 100), s = Math.floor(t / 10), m = Math.floor(s / 60);
+  let r = String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  return zehntel ? r + ',' + (t % 10) : r;
+}
+// Stoppuhr
+let laeuft = false, start = 0, vorher = 0, letzte = 0, iv = null;
+const jetzt = () => performance.now();
+function sw_zeit() { return vorher + (laeuft ? jetzt() - start : 0); }
+function sw_zeigen() { $('sw').textContent = fmt(sw_zeit(), true); }
+$('start').onclick = () => {
+  if (laeuft) { vorher += jetzt() - start; laeuft = false; clearInterval(iv); $('start').textContent = 'Start'; }
+  else { start = jetzt(); laeuft = true; iv = setInterval(sw_zeigen, 100); $('start').textContent = 'Stopp'; }
+  sw_zeigen();
+};
+$('runde').onclick = () => {
+  if (!laeuft) return;
+  const t = sw_zeit();
+  const li = document.createElement('li');
+  li.textContent = fmt(t, true) + '  (+' + fmt(t - letzte, true) + ')';
+  letzte = t;
+  $('runden').appendChild(li);
+};
+$('reset').onclick = () => {
+  laeuft = false; clearInterval(iv); vorher = 0; letzte = 0;
+  $('start').textContent = 'Start'; $('runden').innerHTML = ''; sw_zeigen();
+};
+// Countdown
+let rest = 5 * 60 * 1000, cd_ende = 0, cd_iv = null;
+function cd_zeigen() { $('cd').textContent = fmt(Math.max(0, cd_ende ? cd_ende - jetzt() : rest), false); }
+document.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => {
+  if (cd_ende) return;
+  rest = Math.max(60000, rest + Number(b.dataset.m) * 60000);
+  cd_zeigen();
+}));
+$('cdstart').onclick = () => {
+  if (cd_ende) { rest = Math.max(0, cd_ende - jetzt()); cd_ende = 0; clearInterval(cd_iv); $('cdstart').textContent = 'Start'; cd_zeigen(); return; }
+  cd_ende = jetzt() + rest;
+  $('cdstart').textContent = 'Pause';
+  cd_iv = setInterval(() => {
+    cd_zeigen();
+    if (jetzt() >= cd_ende) {
+      clearInterval(cd_iv); cd_ende = 0; rest = 5 * 60 * 1000;
+      $('cdstart').textContent = 'Start';
+      $('cd').style.color = '#dc2626';
+      alert('Die Zeit ist um!');
+    }
+  }, 250);
+};
+</script>
+</body></html>

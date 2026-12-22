@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Drei gewinnt</title>
+<style>
+body { max-width: 560px; margin: 0 auto; }
+h1 { color: #b91c1c; text-align: center; }
+.feld { text-align: center; font-size: 30px; background: #fef2f2; padding: 12px; }
+.info { text-align: center; font-size: 18px; }
+.stand { text-align: center; color: #475569; }
+</style></head>
+<body>
+<h1>Drei gewinnt</h1>
+<p class="info" id="info">Du spielst X. Klicke auf ein Feld.</p>
+<div class="feld" id="feld"></div>
+<p class="stand" id="stand">Du 0 : 0 Computer (0 unentschieden)</p>
+<p class="info"><button id="neu">Neues Spiel</button> <button id="stufe">Stufe: schwer</button></p>
+<script>
+const linien = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+let brett, aus, schwer = true;
+const stand = { du: 0, pc: 0, remis: 0 };
+function sieger(b) {
+  for (var k = 0; k < 8; k++) {
+    var l = linien[k];
+    if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[0]] === b[l[2]]) return b[l[0]];
+  }
+  for (var i = 0; i < 9; i++) if (!b[i]) return null;
+  return 'remis';
+}
+// Minimax ohne neue Objekte: liefert Wert (1 = Computer gewinnt), bestes Feld in bestes_feld
+var bestes_feld = -1;
+function minimax(b, wer, tiefe) {
+  var s = sieger(b);
+  if (s === 'O') return 1;
+  if (s === 'X') return -1;
+  if (s === 'remis') return 0;
+  var best = wer === 'O' ? -2 : 2, feld = -1;
+  for (var i = 0; i < 9; i++) {
+    if (b[i]) continue;
+    b[i] = wer;
+    var w = minimax(b, wer === 'O' ? 'X' : 'O', tiefe + 1);
+    b[i] = null;
+    if ((wer === 'O' && w > best) || (wer === 'X' && w < best)) { best = w; feld = i; }
+    if ((wer === 'O' && best === 1) || (wer === 'X' && best === -1)) break;
+  }
+  if (tiefe === 0) bestes_feld = feld;
+  return best;
+}
+function zug_pc() {
+  const frei = brett.map((x, i) => x ? -1 : i).filter(i => i >= 0);
+  let f;
+  if (!schwer && Math.random() < 0.5) f = frei[Math.floor(Math.random() * frei.length)];
+  else if (frei.length === 9) f = 4;
+  else { minimax(brett, 'O', 0); f = bestes_feld; }
+  brett[f] = 'O';
+}
+function ende(s) {
+  aus = true;
+  if (s === 'X') { stand.du++; meldung('Gewonnen! Gut gespielt.'); }
+  else if (s === 'O') { stand.pc++; meldung('Der Computer gewinnt.'); }
+  else { stand.remis++; meldung('Unentschieden.'); }
+  document.getElementById('stand').textContent = 'Du ' + stand.du + ' : ' + stand.pc + ' Computer (' + stand.remis + ' unentschieden)';
+}
+function meldung(t) { document.getElementById('info').textContent = t; }
+function klick(i) {
+  if (aus || brett[i]) return;
+  brett[i] = 'X';
+  let s = sieger(brett);
+  if (!s) { zug_pc(); s = sieger(brett); }
+  zeichnen();
+  if (s) ende(s);
+}
+function zeichnen() {
+  const feld = document.getElementById('feld');
+  feld.innerHTML = '';
+  for (let r = 0; r < 3; r++) {
+    const p = document.createElement('p');
+    for (let c = 0; c < 3; c++) {
+      const i = r * 3 + c;
+      const b = document.createElement('button');
+      b.textContent = '\u00a0' + (brett[i] || '\u00b7') + '\u00a0';
+      b.style.color = brett[i] === 'X' ? '#1d4ed8' : brett[i] === 'O' ? '#dc2626' : '#94a3b8';
+      b.onclick = () => klick(i);
+      p.append(b, ' ');
+    }
+    feld.appendChild(p);
+  }
+}
+function neu() { brett = Array(9).fill(null); aus = false; meldung('Du spielst X. Klicke auf ein Feld.'); zeichnen(); }
+document.getElementById('neu').onclick = neu;
+document.getElementById('stufe').onclick = e => { schwer = !schwer; e.currentTarget.textContent = 'Stufe: ' + (schwer ? 'schwer' : 'leicht'); };
+neu();
+</script>
+</body></html>

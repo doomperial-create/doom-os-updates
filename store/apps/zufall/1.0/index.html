@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Zufall</title>
+<style>
+body { max-width: 600px; margin: 0 auto; }
+h1 { color: #15803d; text-align: center; }
+.ergebnis { background: #f0fdf4; text-align: center; font-size: 30px; padding: 14px; color: #14532d; }
+.knoepfe { text-align: center; }
+</style></head>
+<body>
+<h1>Zufall</h1>
+<div class="ergebnis" id="erg">?</div>
+<p class="knoepfe"><button id="w1">1 W&uuml;rfel</button> <button id="w2">2 W&uuml;rfel</button> <button id="muenze">M&uuml;nze</button> <button id="zahl">Zahl 1-100</button></p>
+<h2>Auslosen</h2>
+<p>Namen mit Komma trennen:</p>
+<form id="form"><input id="namen" value="Anna, Ben, Can, Dana" size="40"> <button>Auslosen</button></form>
+<p id="verlauf" style="color:#64748b"></p>
+<script>
+const $ = id => document.getElementById(id);
+const zufall = n => Math.floor(Math.random() * n);
+const verlauf = [];
+function zeige(t) {
+  $('erg').textContent = t;
+  verlauf.unshift(t);
+  if (verlauf.length > 6) verlauf.pop();
+  $('verlauf').textContent = 'Zuletzt: ' + verlauf.join(' \u00b7 ');
+}
+$('w1').onclick = () => zeige('W\u00fcrfel: ' + (zufall(6) + 1));
+$('w2').onclick = () => { const a = zufall(6) + 1, b = zufall(6) + 1; zeige(a + ' + ' + b + ' = ' + (a + b)); };
+$('muenze').onclick = () => zeige(zufall(2) ? 'Kopf' : 'Zahl');
+$('zahl').onclick = () => zeige('Zahl: ' + (zufall(100) + 1));
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const namen = $('namen').value.split(',').map(s => s.trim()).filter(Boolean);
+  if (namen.length) zeige('Gelost: ' + namen[zufall(namen.length)]);
+});
+</script>
+</body></html>

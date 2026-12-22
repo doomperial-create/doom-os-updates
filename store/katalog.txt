@@ -1,0 +1,75 @@
+doom-store 1
+app=drei-gewinnt
+name=Drei gewinnt
+version=1.0
+kind=web
+cat=Spiele
+color=#DC2626
+desc=Kreis gegen Kreuz auf neun Feldern - gegen einen Computer, der nie schlaeft.
+file=index.html 3519 eb9fcefcf45a2a526dcc8baa4732397613f871bae3b7a884ecc93f8d1a8491e2
+end
+app=kalender
+name=Kalender
+version=1.0
+kind=programm
+cat=Werkzeuge
+color=#0D9488
+desc=Konsolen-Programm: Monatskalender mit Feiertagen. Mit n und v blaetterst du durch die Monate.
+file=kalender.elf 10752 02d3d425670e875e1559f9961bfa9768c33d9b4f05087cb9373ababe1a91a46f
+end
+app=merkspiel
+name=Merkspiel
+version=1.0
+kind=web
+cat=Spiele
+color=#7C3AED
+desc=Finde alle Paare unter 16 verdeckten Karten - mit moeglichst wenigen Zuegen.
+file=index.html 2505 01de95b4096cc0946c92d150dc3ce8cd5d77697f2d5ceb7dfb716526e3de1434
+end
+app=notizen
+name=Notizen
+version=1.0
+kind=web
+cat=Werkzeuge
+color=#CA8A04
+desc=Schnelle Notizen und Aufgaben. Bleiben auch nach dem Neustart gespeichert.
+file=index.html 2122 153a02bf3a421e770e773a0a97cf0ab90d76c53dacbd3291a2db65285a563234
+end
+app=rechner-plus
+name=Rechner Plus
+version=1.0
+kind=web
+cat=Werkzeuge
+color=#2563EB
+desc=Taschenrechner mit grossen Tasten, Prozent, Quadrat und Verlauf.
+file=index.html 942 3490039b6a5229eb1d39f5f26f6cc63452856609c104206213327d59f32f5191
+file=rechner.js 2798 8fe958166cd7e4c802ca7713cccc8e699d5eab533ccd4004396381c08ffad2ac
+end
+app=stoppuhr
+name=Stoppuhr
+version=1.0
+kind=web
+cat=Werkzeuge
+color=#0891B2
+desc=Stoppuhr mit Rundenzeiten und ein Countdown-Timer fuer die Kueche.
+file=index.html 2918 502a330a76d2112a75198642e66b227bcdd22b6d4aa57a8f1a9575073a405d55
+end
+app=zahlenraten
+name=Zahlenraten
+version=1.0
+kind=programm
+cat=Spiele
+color=#EA580C
+desc=Konsolen-Spiel: Errate die geheime Zahl zwischen 1 und 100 mit Tipps.
+file=zahlenraten.elf 10056 37e5c1d7a164818084a332cdd58caa34afe5674d128cfbbc6c3aff5111a3af27
+end
+app=zufall
+name=Zufall
+version=1.0
+kind=web
+cat=Spiele
+color=#16A34A
+desc=Wuerfeln, Muenze werfen, Zufallszahl ziehen oder jemanden aus einer Liste auslosen.
+file=index.html 1616 acfd64265033ef480c47dcb59e923df94edf35f1e7850197cf8b67804985cbc4
+end
+sig=eb9ae42b6b9245b6031676cb0bbafd8610f830a6efedda697d95584c4500756e0793895ae97780649e128875a6617c3e97c3cf22aaa198b5d04cb81fa888e109

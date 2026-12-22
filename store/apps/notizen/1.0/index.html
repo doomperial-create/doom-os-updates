@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Notizen</title>
+<style>
+body { max-width: 640px; margin: 0 auto; background: #fefce8; }
+h1 { color: #a16207; }
+.notiz { background: #fef08a; padding: 8px; }
+.erledigt { color: #a3a3a3; text-decoration: line-through; }
+.leer { color: #78716c; }
+</style></head>
+<body>
+<h1>Notizen</h1>
+<form id="form"><input id="text" placeholder="Was willst du dir merken?" size="40"> <button>Merken</button></form>
+<p class="leer" id="zahl"></p>
+<div id="liste"></div>
+<p><button id="aufraeumen">Erledigte l&ouml;schen</button></p>
+<script>
+let notizen = [];
+try { notizen = JSON.parse(localStorage.getItem('notizen') || '[]'); } catch (e) { notizen = []; }
+function sichern() { localStorage.setItem('notizen', JSON.stringify(notizen)); }
+function zeigen() {
+  const liste = document.getElementById('liste');
+  liste.innerHTML = '';
+  notizen.forEach((n, i) => {
+    const d = document.createElement('p');
+    d.className = 'notiz';
+    const t = document.createElement('span');
+    t.textContent = (n.ok ? '[x] ' : '[ ] ') + n.text + '  ';
+    if (n.ok) t.className = 'erledigt';
+    t.addEventListener('click', () => { n.ok = !n.ok; sichern(); zeigen(); });
+    const weg = document.createElement('button');
+    weg.textContent = 'l\u00f6schen';
+    weg.addEventListener('click', () => { notizen.splice(i, 1); sichern(); zeigen(); });
+    d.append(t, weg);
+    liste.appendChild(d);
+  });
+  const offen = notizen.filter(n => !n.ok).length;
+  document.getElementById('zahl').textContent = notizen.length ? offen + ' offen, ' + (notizen.length - offen) + ' erledigt. Klicke auf eine Notiz, um sie abzuhaken.' : 'Noch keine Notizen.';
+}
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const feld = document.getElementById('text');
+  const v = feld.value.trim();
+  if (!v) return;
+  notizen.unshift({ text: v, ok: false, zeit: Date.now() });
+  feld.value = '';
+  sichern(); zeigen();
+});
+document.getElementById('aufraeumen').onclick = () => { notizen = notizen.filter(n => !n.ok); sichern(); zeigen(); };
+zeigen();
+</script>
+</body></html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Merkspiel</title>
+<style>
+body { max-width: 560px; margin: 0 auto; }
+h1 { color: #6d28d9; text-align: center; }
+.tisch { background: #f5f3ff; text-align: center; font-size: 26px; padding: 10px; }
+.info { text-align: center; }
+</style></head>
+<body>
+<h1>Merkspiel</h1>
+<p class="info" id="info">Decke zwei Karten auf. Gleiche Zeichen bleiben liegen.</p>
+<div class="tisch" id="tisch"></div>
+<p class="info"><button id="neu">Neu mischen</button></p>
+<script>
+const zeichen = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+const farben = ['#dc2626', '#ea580c', '#ca8a04', '#16a34a', '#0891b2', '#2563eb', '#7c3aed', '#db2777'];
+let karten, offen, zuege, gefunden, sperre;
+function mischen() {
+  karten = zeichen.concat(zeichen).map((z, i) => ({ z, f: farben[zeichen.indexOf(z)], auf: false, weg: false }));
+  for (let i = karten.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [karten[i], karten[j]] = [karten[j], karten[i]]; }
+  offen = []; zuege = 0; gefunden = 0; sperre = false;
+  info('Decke zwei Karten auf. Gleiche Zeichen bleiben liegen.');
+  zeichnen();
+}
+function info(t) { document.getElementById('info').textContent = t; }
+function zeichnen() {
+  const tisch = document.getElementById('tisch');
+  tisch.innerHTML = '';
+  for (let r = 0; r < 4; r++) {
+    const p = document.createElement('p');
+    for (let c = 0; c < 4; c++) {
+      const i = r * 4 + c, k = karten[i];
+      const b = document.createElement('button');
+      b.textContent = '\u00a0' + (k.auf || k.weg ? k.z : '?') + '\u00a0';
+      b.style.color = k.auf || k.weg ? k.f : '#475569';
+      if (k.weg) b.style.background = '#e9d5ff';
+      b.addEventListener('click', () => waehle(i));
+      p.append(b, ' ');
+    }
+    tisch.appendChild(p);
+  }
+}
+function waehle(i) {
+  const k = karten[i];
+  if (sperre || k.auf || k.weg) return;
+  k.auf = true; offen.push(i);
+  if (offen.length === 2) {
+    zuege++;
+    const [a, b] = offen.map(x => karten[x]);
+    if (a.z === b.z) {
+      a.weg = b.weg = true; a.auf = b.auf = false; offen = []; gefunden++;
+      info(gefunden === 8 ? 'Geschafft in ' + zuege + ' Z\u00fcgen!' : 'Paar gefunden! Z\u00fcge: ' + zuege);
+    } else {
+      sperre = true;
+      info('Leider kein Paar. Z\u00fcge: ' + zuege);
+      setTimeout(() => { a.auf = b.auf = false; offen = []; sperre = false; zeichnen(); }, 900);
+    }
+  }
+  zeichnen();
+}
+document.getElementById('neu').onclick = mischen;
+mischen();
+</script>
+</body></html>
