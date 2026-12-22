@@ -1,14 +1,16 @@
 doom-os-update 1
-version=0.7
-info=DOOM Shell mit ueber 80 Linux-Befehlen, Pipes, Umleitungen und Skripten
-info=Doom Browser: Bilder (PNG, JPEG, GIF, BMP) und mehr CSS
-info=Doom Browser: eigene JavaScript-Engine DoomJS mit DOM, fetch und localStorage
-info=DoomStore: Apps und Spiele laden, signiert und geprueft (auch mit apt install)
-file=boot/kernel 1287568 0020491509dd7ed2998d784707717caf826ec0d883ede0911db8e30061004480
+version=0.8
+info=Doom Browser: neue Layout-Engine, Seiten sehen aus wie in Chrome
+info=Doom Browser: volles CSS mit Selektoren, Variablen, @media und calc()
+info=Doom Browser: Dateien herunterladen (Setups, PDFs, Bilder) nach /Downloads
+info=Doom Browser: Bilder und Seiten von der Festplatte (file://)
+info=DoomStore: App-Quellen von Drittanbietern mit apt source add
+info=Mehr Schriftgroessen fuer Webseiten
+file=boot/kernel 2538600 e1bab268847fb059641eec4b9a3f82ecfa5352b878a1e58982f5b657b992fcab
 file=boot/programme/baum.elf 9752 ed150f71d760f24d43947d38794e41eb9010961e519b17f01e593d6268bebaf9
 file=boot/programme/fehler.elf 9760 b192cc1de1eb136f838b49415217857c915193655f5d07bf6b2267380a4dcb8a
 file=boot/programme/hallo.elf 9808 a3631933f360caadb05294134cf4733a965a1fa271ff229bc2928c2f11e76969
 file=boot/programme/rechner.elf 9744 46f978cbedc34afbfa78dc0ea98aaafdcb02ec8b2f7524f7ae36b0d7475c5e27
 file=boot/programme/tagebuch.elf 9928 d896b3d2d0637eb41454f2de1acd18f77b31c840c316b49b72e6b4bf6b43cb34
 file=boot/programme/zaehler.elf 9712 2862779277f9e36f2c273497aeac623b377d0601b1c90102edd05a0894008d43
-sig=91e3dd7831ec84573ef2b721babfcbd30f517e4407be0f6a3f132c61559f7e9070a2ec92d61c77d134d383076eed363e91e8d326f356b2a774e3a2d653a5190d
+sig=e771fb350c91260f5f1bb72674928fabde5aeaf61dd70e4124279ce71a0ce32298982920a68bde94d247496ad335e8d01bc9bbc5860caceac4de92df3ebbb70d
