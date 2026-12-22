@@ -1,23 +1,47 @@
 doom-store 1
+paketliste=20261201T000000Z 6145881 f477779236391ab9f31914bf9ecb99e60f261ba4d0bf8ec4c60ed8f95ea4cf1c
 app=chrome
-name=Chrome (Google)
-version=1.0
-kind=link
+name=Chrome
+version=159.0
+kind=linux
 cat=Internet
 color=#4285F4
-desc=Das echte Chrome läuft nur unter Windows, macOS und Linux. Diese App öffnet Google im Doom Browser.
+desc=Das echte Chrome von Google mit Videos und Ton. Braucht 2 GB Arbeitsspeicher und 700 MB Platz.
+ubuntu=libasound2t64,libatk-bridge2.0-0t64,libatk1.0-0t64,libatspi2.0-0t64,libcairo2,libcups2t64,libdbus-1-3,libexpat1,libgbm1,libglib2.0-0t64,libnspr4,libnss3,libpango-1.0-0,libx11-6,libxcb1,libxcomposite1,libxdamage1,libxext6,libxfixes3,libxkbcommon0,libxrandr2,libudev1,libgtk-3-0t64,libcurl4t64,fonts-liberation,fonts-dejavu-core,fonts-noto-color-emoji,libasound2-data,alsa-ucm-conf,xkb-data,dbus-daemon
+start=/opt/google/chrome/chrome --no-sandbox --test-type --disable-gpu --ozone-platform=wayland --no-first-run --disable-background-networking --disable-component-update --no-default-browser-check --disable-dev-shm-usage --user-data-dir=/home/chrome --disk-cache-dir=/tmp/chrome-cache --lang=de
+ram=2048
+mb=420
+teil=https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_159.0.8154.112-1_amd64.deb 151773312 41145cd1d7b45a1e6138cb5dd57af3ceadd500693c011638c9befc8be8cede84 - 0
 icon=icon.svg 579 adb11e952b16cd86d88d96f9d9b03c3c3c9b0cc0ec2b26d41dabb727c9c07183
-url=https://www.google.com/
 end
 app=claude
-name=Claude
-version=1.0
-kind=link
+name=Claude Code
+version=2.1.355
+kind=linux
 cat=Werkzeuge
 color=#D97757
-desc=Öffnet claude.ai im Doom Browser. Die Seite braucht sehr moderne Technik, Anmelden klappt vielleicht noch nicht.
+desc=Das echte Claude Code von Anthropic für die Konsole: fragen, programmieren, Dateien bearbeiten. Anmeldung mit deinem Claude-Konto.
+ubuntu=ripgrep,git,less,xdg-utils
+start=[ "$PWD" = /mnt/doom ] && mkdir -p Dokumente && cd Dokumente; DISABLE_AUTOUPDATER=1 exec /opt/claude/claude "$@"
+konsole=1
+ram=1024
+mb=180
+teil=https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-2.1.355.tgz 165695751 b117921a1b74f2c6a3f97325ec3ca185cdc0180ab8d83eeba8441947632f831f opt/claude 1
+icon=icon.svg 535 0033fd574ffb08385a2f24c6b21b06bf86ff64e0b2fa6795e4ccf9a35917e4ff
+end
+app=claude-desktop
+name=Claude
+version=19.39161
+kind=linux
+cat=Werkzeuge
+color=#D97757
+desc=Das echte Claude-Programm von Anthropic mit eigenem Fenster. Braucht 2 GB Arbeitsspeicher und ein Claude-Konto.
+ubuntu=libgtk-3-0t64,libasound2t64,libasound2-data,alsa-ucm-conf,libatk-bridge2.0-0t64,libatspi2.0-0t64,libgbm1,libnss3,libdrm2,libxss1,libxtst6,libxshmfence1,libcups2t64,libxkbcommon0,xkb-data,fonts-liberation,fonts-dejavu-core,fonts-noto-color-emoji,adwaita-icon-theme,libnotify4,libsecret-1-0,libuuid1,libpipewire-0.3-0t64,libxcb-dri3-0,dbus-daemon
+start=/usr/lib/claude-desktop/claude-desktop --no-sandbox --disable-gpu --ozone-platform=wayland --disable-dev-shm-usage --password-store=basic
+ram=2048
+mb=360
+teil=https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_19.39161.7_amd64.deb 204822744 e16e367db914e2976f631c686d8faeb0572fc1f78382d10f33526883730c6dba - 0
 icon=icon.svg 580 75e782889316959b4394e301a2b6a38c1b34ac74ee1a9ed1944175b825a228aa
-url=https://claude.ai/
 end
 app=cmatrix
 name=cmatrix
@@ -39,6 +63,19 @@ desc=Kreis gegen Kreuz auf neun Feldern - gegen einen Computer, der nie schläft.
 file=index.html 3519 eb9fcefcf45a2a526dcc8baa4732397613f871bae3b7a884ecc93f8d1a8491e2
 icon=icon.svg 670 8eabc89bc4e4621a61043922d2d0a44c279de9ccc242e2996265dba35fe0c63d
 end
+app=gimp
+name=GIMP
+version=2.10
+kind=linux
+cat=Werkzeuge
+color=#8C7B65
+desc=Bilder bearbeiten: malen, zuschneiden, Ebenen, Filter.
+ubuntu=gimp,xwayland,matchbox-window-manager,x11-xkb-utils,librsvg2-common,fonts-liberation,fonts-dejavu-core,adwaita-icon-theme,xkb-data,dbus-daemon,language-pack-gnome-de-base,language-pack-de-base,locales,gzip
+start=xwin gimp
+ram=1024
+mb=150
+icon=icon.svg 626 ce1b87e2cac9f00a050a468ab6f508b7b30b1625b419344216479815e0d25175
+end
 app=kalender
 name=Kalender
 version=1.0
@@ -49,6 +86,19 @@ desc=Konsolen-Programm: Monatskalender mit Feiertagen. Mit n und v blätterst du 
 file=kalender.elf 10752 02d3d425670e875e1559f9961bfa9768c33d9b4f05087cb9373ababe1a91a46f
 icon=icon.svg 760 33e2f468947c9cdf60ed9c1516efeedd16b3715efcfae82fe3806317c624d479
 end
+app=libreoffice
+name=LibreOffice
+version=24.2
+kind=linux
+cat=Werkzeuge
+color=#18A303
+desc=Texte, Tabellen und Präsentationen. Öffnet auch Word-, Excel- und PowerPoint-Dateien.
+ubuntu=libreoffice-writer,libreoffice-calc,libreoffice-impress,libreoffice-gtk3,libreoffice-l10n-de,fonts-liberation,fonts-dejavu-core,adwaita-icon-theme,xkb-data,dbus-daemon,librsvg2-common,libreoffice-style-colibre,locales,gzip
+start=soffice --norestore
+ram=1024
+mb=250
+icon=icon.svg 475 07c5be25f89ad81105c0a946e50b5d49b194cf35d53b772da06bfa015747fb30
+end
 app=merkspiel
 name=Merkspiel
 version=1.0
@@ -58,6 +108,19 @@ color=#7C3AED
 desc=Finde alle Paare unter 16 verdeckten Karten - mit möglichst wenigen Zügen.
 file=index.html 2505 01de95b4096cc0946c92d150dc3ce8cd5d77697f2d5ceb7dfb716526e3de1434
 icon=icon.svg 569 2388e15702f60a82fefc134b44736d41d975a28c18420cd5518bb9a9513ae3a8
+end
+app=minen
+name=Minen
+version=40.1
+kind=linux
+cat=Spiele
+color=#4A6FA5
+desc=Minesweeper: finde alle Minen, ohne eine zu treffen.
+ubuntu=gnome-mines,librsvg2-common,fonts-liberation,fonts-dejavu-core,adwaita-icon-theme,xkb-data,dbus-daemon,language-pack-gnome-de-base,language-pack-de-base,locales,gzip
+start=gnome-mines
+ram=512
+mb=60
+icon=icon.svg 523 7b6862133df698b270f81c4a850d1e1b66b0f51c279511096e72b0ff77cbf8d2
 end
 app=notizen
 name=Notizen
@@ -102,23 +165,17 @@ icon=icon.svg 559 9db95fce10e8e9a3187d4cecaa537a99b874d34397236039117f85675ee335
 end
 app=spotify
 name=Spotify
-version=1.0
-kind=link
+version=1.3.4
+kind=linux
 cat=Musik
 color=#1DB954
-desc=Öffnet die Spotify-Webseite im Doom Browser. Musik abspielen geht noch nicht: DOOM OS hat noch keinen Ton.
+desc=Das echte Spotify-Programm für Linux. Braucht 2 GB Arbeitsspeicher und ein Spotify-Konto.
+ubuntu=libgtk-3-0t64,libasound2t64,libasound2-data,alsa-ucm-conf,libatk-bridge2.0-0t64,libatspi2.0-0t64,libgbm1,libnss3,libdrm2,libxss1,libxtst6,libxshmfence1,libcups2t64,libxkbcommon0,xkb-data,fonts-liberation,fonts-dejavu-core,fonts-noto-color-emoji,adwaita-icon-theme,libatomic1,libayatana-appindicator3-1,dbus-daemon
+start=/usr/share/spotify/spotify --no-sandbox --disable-gpu --ozone-platform=wayland --disable-dev-shm-usage
+ram=2048
+mb=330
+teil=https://repository.spotify.com/pool/non-free/s/spotify-client/spotify-client_1.3.4.258.gc60b10b0946a_amd64.deb 179241028 20f327441d11b202c82e65b69ec990ef631eb66605da15f41076c049acb718e4 - 0
 icon=icon.svg 519 c2f425c187c42fa544df53ca00d86f183de1bcdf6c3253923da1075e92d1e849
-url=https://open.spotify.com/
-end
-app=steam
-name=Steam
-version=1.0
-kind=link
-cat=Spiele
-color=#1B2838
-desc=Öffnet den Steam-Shop im Doom Browser. Spiele starten geht nicht, sie sind für Windows und Linux gebaut.
-icon=icon.svg 606 0de38fa8aefb345d367f485f9c0240b255549afaec4f0be00a3c9752bdbbf990
-url=https://store.steampowered.com/
 end
 app=stoppuhr
 name=Stoppuhr
@@ -150,4 +207,4 @@ desc=Würfeln, Münze werfen, Zufallszahl ziehen oder jemanden aus einer Liste aus
 file=index.html 1616 acfd64265033ef480c47dcb59e923df94edf35f1e7850197cf8b67804985cbc4
 icon=icon.svg 564 b990c8a616f10cc2d39ffc9dad20c1e4fd4840dc4c64ae51bba8b8a72f7269ce
 end
-sig=fcffceff7ada5304a16fb7098e51c82023331bbb31f1807b4918bddd2dcac3e5bb382968cfc1c5ec585b190fb0488e0bf41c221ccd56751ab09bedad364c1e0a
+sig=31cf14c8daea1583f22a66263dc67b36dbbcb10542dbae6e67a0559e0a5d1f7fb9c752d0d9128723bb0a400e7ffc140cd5b792fde2057bcc0d61c50895b9850d
