@@ -1,5 +1,6 @@
 doom-store 1
 paketliste=20261201T000000Z 6145881 f477779236391ab9f31914bf9ecb99e60f261ba4d0bf8ec4c60ed8f95ea4cf1c
+appliste=20261201T000000Z 72935 4fe7c755710957fe53c279e2ac7603c595db951ec495c2942867cecba88ffcd9
 app=chrome
 name=Chrome
 version=159.0
@@ -18,7 +19,7 @@ app=claude
 name=Claude Code
 version=2.1.355
 kind=linux
-cat=Werkzeuge
+cat=Entwicklung
 color=#D97757
 desc=Das echte Claude Code von Anthropic für die Konsole: fragen, programmieren, Dateien bearbeiten. Anmeldung mit deinem Claude-Konto.
 ubuntu=ripgrep,git,less,xdg-utils
@@ -40,6 +41,7 @@ ubuntu=libgtk-3-0t64,libasound2t64,libasound2-data,alsa-ucm-conf,libatk-bridge2.
 start=/usr/lib/claude-desktop/claude-desktop --no-sandbox --disable-gpu --ozone-platform=wayland --disable-dev-shm-usage --password-store=basic
 ram=2048
 mb=360
+schema=claude
 teil=https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_19.39161.7_amd64.deb 204822744 e16e367db914e2976f631c686d8faeb0572fc1f78382d10f33526883730c6dba - 0
 icon=icon.svg 580 75e782889316959b4394e301a2b6a38c1b34ac74ee1a9ed1944175b825a228aa
 end
@@ -50,24 +52,60 @@ kind=programm
 cat=Spiele
 color=#15803D
 desc=Grüne Zeichen regnen wie im Film durch die Konsole. Mit einer beliebigen Taste beenden.
-file=cmatrix.elf 9800 9974320d5fcc755fafd74f2eda2ccd24a38bf024331e0846e0b0cb0b87deffc6
+file=cmatrix.elf 9800 a3ec7ea1cf6fae3b93dac9086af9341ffa982589e014dfc0f1b5d8fe2b877e27
 icon=icon.svg 547 4ce5edb88269e8fa3353f8826af1f115d9c2b52400b57628a8f84746629b06f2
+end
+app=discord
+name=Discord
+version=1.0.176
+kind=linux2
+cat=Internet
+color=#5865F2
+desc=Das echte Discord: Server, Chats und Sprache mit deinen Freunden. Braucht 2 GB Arbeitsspeicher.
+ubuntu=libgtk-3-0t64,libpulse0,libasound2t64,libasound2-data,alsa-ucm-conf,libatk-bridge2.0-0t64,libatspi2.0-0t64,libgbm1,libnss3,libdrm2,libxss1,libxtst6,libxshmfence1,libcups2t64,libxkbcommon0,libxkbfile1,libxkbcommon-x11-0,xkb-data,fonts-liberation,fonts-dejavu-core,fonts-noto-color-emoji,adwaita-icon-theme,libnotify4,libsecret-1-0,libuuid1,libatomic1,libayatana-appindicator3-1,dbus-daemon
+start=bash -c 'echo "{\"releaseChannel\":\"stable\",\"version\":\"1.0.176\",\"disableUpdater\":true,\"standaloneModules\":true}" >/opt/discord/resources/build_info.json; exec /opt/discord/Discord --no-sandbox --disable-gpu --ozone-platform=wayland --disable-dev-shm-usage --password-store=basic "$@"' discord "$@"
+ram=2048
+mb=420
+schema=discord
+teil=https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.176/full.distro 94228245 5cef7d682b6049add0754c74c246bd525d22d3808e893675317ef8c2c143fc23 opt/discord 1
+teil=https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.176/discord_desktop_core/1/full.distro 483756 ac5383bda08a130c325b06f719a0b4a333cb4a3e55b790eab283bcf6dce35ce1 opt/discord/resources/standalone_modules/discord_desktop_core 1
+teil=https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.176/discord_erlpack/1/full.distro 1850974 b3fad285e4575e32360cbd84a3301adb19c4b8aa2a4f3f3f29a78f328cc4cc9a opt/discord/resources/standalone_modules/discord_erlpack 1
+teil=https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.176/discord_spellcheck/1/full.distro 8976034 3fc3e3ce47549b694a06ea5378e74a1b33aa2b64df003ec17c08d578757aba7a opt/discord/resources/standalone_modules/discord_spellcheck 1
+teil=https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.176/discord_utils/1/full.distro 5177738 d2e56485a353caee969d9a0854cad56dd0c8df3e482da646da62313ff59c932b opt/discord/resources/standalone_modules/discord_utils 1
+teil=https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.176/discord_voice/1/full.distro 37075184 e8c9a63879fd4a493a8d15e184eafd216d7aa1e1600bfd5ff04a27dbed4df43a opt/discord/resources/standalone_modules/discord_voice 1
+teil=https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.176/discord_zstd/1/full.distro 294648 8324749176f6e2b9e53f6778303b2ab87fe6683b289ba88515f951706c919227 opt/discord/resources/standalone_modules/discord_zstd 1
+icon=icon.svg 413 4590c497e5c1ee21fde27e508048863f83fc0dd9151a87f4505eda3c8a75f053
 end
 app=drei-gewinnt
 name=Drei gewinnt
-version=1.0
+version=1.1
 kind=web
 cat=Spiele
 color=#DC2626
 desc=Kreis gegen Kreuz auf neun Feldern - gegen einen Computer, der nie schläft.
-file=index.html 3519 eb9fcefcf45a2a526dcc8baa4732397613f871bae3b7a884ecc93f8d1a8491e2
+file=index.html 3831 550ddf6b58c82671dfc9a6d4eac1f80a004f535c0eafd6134fe8e79e3fb7dda4
 icon=icon.svg 670 8eabc89bc4e4621a61043922d2d0a44c279de9ccc242e2996265dba35fe0c63d
+end
+app=firefox
+name=Firefox
+version=162.0.2
+kind=linux2
+cat=Internet
+color=#E66000
+desc=Der freie Browser von Mozilla auf Deutsch, mit Videos, Ton und Erweiterungen. Braucht 2 GB Arbeitsspeicher.
+ubuntu=libgtk-3-0t64,libasound2t64,libasound2-data,alsa-ucm-conf,libatk1.0-0t64,libcairo-gobject2,libx11-xcb1,libxcb-shm0,libxcomposite1,libxcursor1,libxdamage1,libxi6,libxrandr2,libxtst6,libdbus-1-3,xkb-data,fonts-liberation,fonts-dejavu-core,fonts-noto-color-emoji,adwaita-icon-theme,dbus-daemon
+start=env MOZ_ENABLE_WAYLAND=1 MOZ_WEBRENDER_COMPOSITOR=0 LIBGL_ALWAYS_SOFTWARE=1 LANG=de_DE.UTF-8 /usr/lib/firefox/firefox --name firefox
+ram=2048
+mb=330
+teil=https://packages.mozilla.org/apt/pool/mozilla/firefox_162.0.2~build1_amd64_7c0201992cdc8a16f29144263094d6a4.deb 95748762 529cda560bc027c9f34ce4a42f34c277cff07a19d5fc5d5ed604d827f0212061 - 0
+teil=https://packages.mozilla.org/apt/pool/mozilla/firefox-l10n-de_162.0.2~build1_all_288b5dac29c7e1a68ae9cc52c2bef89b.deb 499648 cd9fedb389e7dcde664c7d53bf45eaaa95820b8e93c9e5e52011ca327a86de76 - 0
+icon=icon.svg 535 fa3946b0d2d4cc2d9b266f51ae176fe1e66f0185c48858d160173682b467f032
 end
 app=gimp
 name=GIMP
 version=2.10
 kind=linux
-cat=Werkzeuge
+cat=Grafik
 color=#8C7B65
 desc=Bilder bearbeiten: malen, zuschneiden, Ebenen, Filter.
 ubuntu=gimp,xwayland,matchbox-window-manager,x11-xkb-utils,librsvg2-common,fonts-liberation,fonts-dejavu-core,adwaita-icon-theme,xkb-data,dbus-daemon,language-pack-gnome-de-base,language-pack-de-base,locales,gzip
@@ -83,14 +121,14 @@ kind=programm
 cat=Werkzeuge
 color=#0D9488
 desc=Konsolen-Programm: Monatskalender mit Feiertagen. Mit n und v blätterst du durch die Monate.
-file=kalender.elf 10752 02d3d425670e875e1559f9961bfa9768c33d9b4f05087cb9373ababe1a91a46f
+file=kalender.elf 10752 aa871af270a95a2302847eeb5fb3a889fb596138c28cf094dbe24beca3edd352
 icon=icon.svg 760 33e2f468947c9cdf60ed9c1516efeedd16b3715efcfae82fe3806317c624d479
 end
 app=libreoffice
 name=LibreOffice
 version=24.2
 kind=linux
-cat=Werkzeuge
+cat=Büro
 color=#18A303
 desc=Texte, Tabellen und Präsentationen. Öffnet auch Word-, Excel- und PowerPoint-Dateien.
 ubuntu=libreoffice-writer,libreoffice-calc,libreoffice-impress,libreoffice-gtk3,libreoffice-l10n-de,fonts-liberation,fonts-dejavu-core,adwaita-icon-theme,xkb-data,dbus-daemon,librsvg2-common,libreoffice-style-colibre,locales,gzip
@@ -143,6 +181,21 @@ file=index.html 942 3490039b6a5229eb1d39f5f26f6cc63452856609c104206213327d59f32f
 file=rechner.js 2798 8fe958166cd7e4c802ca7713cccc8e699d5eab533ccd4004396381c08ffad2ac
 icon=icon.svg 678 78ad8c9227d348c09826fce3ce3566584c6fb91f0ef54fc4d23eb03e0e249ef5
 end
+app=signal
+name=Signal
+version=8.39.3
+kind=linux2
+cat=Internet
+color=#3A76F0
+desc=Der verschlüsselte Messenger Signal. Verknüpfe ihn beim ersten Start mit deinem Handy.
+ubuntu=libgtk-3-0t64,libpulse0,libasound2t64,libasound2-data,alsa-ucm-conf,libatk-bridge2.0-0t64,libatspi2.0-0t64,libgbm1,libnss3,libdrm2,libxss1,libxtst6,libxshmfence1,libcups2t64,libxkbcommon0,libxkbfile1,libxkbcommon-x11-0,xkb-data,fonts-liberation,fonts-dejavu-core,fonts-noto-color-emoji,adwaita-icon-theme,libnotify4,libsecret-1-0,libuuid1,libatomic1,libayatana-appindicator3-1,dbus-daemon
+start=/opt/Signal/signal-desktop --no-sandbox --disable-gpu --ozone-platform=wayland --disable-dev-shm-usage --password-store=basic
+ram=2048
+mb=480
+schema=sgnl
+teil=https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_8.39.3_amd64.deb 122991208 83b99e062dc5259871dacd692a069c8f426822845981dab10d0540e0bc32d2a1 - 0
+icon=icon.svg 409 511b041b6b6d64a936da383d8530e81938132c642412fcf9a806d4c2ef1e3627
+end
 app=sl
 name=sl (Dampflok)
 version=1.0
@@ -150,7 +203,7 @@ kind=programm
 cat=Spiele
 color=#475569
 desc=Wer ls tippen will und sich vertippt, bekommt eine Dampflok. Danach in der Konsole einfach sl eingeben.
-file=sl.elf 11376 72da4c3585855d916c88270f7bad66d2b930fdc2083da2c9c47ca45641022749
+file=sl.elf 11384 9f4531c409da815c0abd1cd82c41afc5652d273b576eb532a678496a2703e5ff
 icon=icon.svg 691 28c8d6a0bb5ee98841bcd9dfb7526ce0f436d83ef08be62e589ffe27e620105a
 end
 app=snake
@@ -160,20 +213,21 @@ kind=programm
 cat=Spiele
 color=#16A34A
 desc=Der Klassiker in der Konsole: Steuere die Schlange mit WASD und friss die roten Punkte.
-file=snake.elf 9976 224c0575f3ed8230d6970c1ce4b3e7b2232165030fbf874a6926b5e0684cc9cb
+file=snake.elf 9992 19b5da589159a466b2c8960c769db025552f9d145d8e7e424f3f81b75ecc4cf4
 icon=icon.svg 559 9db95fce10e8e9a3187d4cecaa537a99b874d34397236039117f85675ee33574
 end
 app=spotify
 name=Spotify
 version=1.3.4
 kind=linux
-cat=Musik
+cat=Musik & Video
 color=#1DB954
 desc=Das echte Spotify-Programm für Linux. Braucht 2 GB Arbeitsspeicher und ein Spotify-Konto.
 ubuntu=libgtk-3-0t64,libasound2t64,libasound2-data,alsa-ucm-conf,libatk-bridge2.0-0t64,libatspi2.0-0t64,libgbm1,libnss3,libdrm2,libxss1,libxtst6,libxshmfence1,libcups2t64,libxkbcommon0,xkb-data,fonts-liberation,fonts-dejavu-core,fonts-noto-color-emoji,adwaita-icon-theme,libatomic1,libayatana-appindicator3-1,dbus-daemon
 start=/usr/share/spotify/spotify --no-sandbox --disable-gpu --ozone-platform=wayland --disable-dev-shm-usage
 ram=2048
 mb=330
+schema=spotify
 teil=https://repository.spotify.com/pool/non-free/s/spotify-client/spotify-client_1.3.4.258.gc60b10b0946a_amd64.deb 179241028 20f327441d11b202c82e65b69ec990ef631eb66605da15f41076c049acb718e4 - 0
 icon=icon.svg 519 c2f425c187c42fa544df53ca00d86f183de1bcdf6c3253923da1075e92d1e849
 end
@@ -187,6 +241,36 @@ desc=Stoppuhr mit Rundenzeiten und ein Countdown-Timer für die Küche.
 file=index.html 2918 502a330a76d2112a75198642e66b227bcdd22b6d4aa57a8f1a9575073a405d55
 icon=icon.svg 586 c1a537c8c53bb103d8004eb968b257843fddc68101e04e671eb342c3b1ec0472
 end
+app=telegram
+name=Telegram
+version=7.5.3
+kind=linux2
+cat=Internet
+color=#2AABEE
+desc=Der Messenger Telegram als eigenes Programm. Anmeldung mit deinem Handy.
+ubuntu=libopengl0,libglx0,libwayland-server0,libdrm2,libgbm1,libpulse0,libudev1,libva2,libva-drm2,libva-x11-2,libvdpau1,libxcb1,libxcb-keysyms1,libxcb-record0,libgdk-pixbuf-2.0-0,libpipewire-0.3-0t64,libgl1-mesa-dri,mesa-libgallium,libegl-mesa0,libegl1,libgl1,libfontconfig1,libfreetype6,libglib2.0-0t64,libx11-6,libx11-xcb1,libxcb1,libdbus-1-3,libwayland-client0,libwayland-cursor0,libwayland-egl1,libxkbcommon0,libgtk-3-0t64,xkb-data,fonts-liberation,fonts-dejavu-core,fonts-noto-color-emoji,adwaita-icon-theme,libasound2t64,libasound2-data,alsa-ucm-conf,dbus-daemon
+start=env QT_QPA_PLATFORM=wayland DESKTOPINTEGRATION=1 /opt/telegram/Telegram -workdir /home/.telegram/ --
+ram=1024
+mb=330
+schema=tg
+teil=https://td.telegram.org/linux-x64/td-setup-linux-x64-7.5.3.tar.xz 95925832 41e235af345d56fc4196c83710d7dc1fc1b3297a56731c04c26ff5599bc916a5 opt/telegram 1
+icon=icon.svg 459 811d3a116b293d19b45a592b887e8d595f82cf88504ce26c17b2781c36197742
+end
+app=vscode
+name=VS Code
+version=1.151.1
+kind=linux2
+cat=Entwicklung
+color=#2F80C8
+desc=Der Code-Editor von Microsoft mit Terminal, Git und Erweiterungen.
+ubuntu=libgtk-3-0t64,libasound2t64,libasound2-data,alsa-ucm-conf,libatk-bridge2.0-0t64,libatspi2.0-0t64,libgbm1,libnss3,libdrm2,libxss1,libxtst6,libxshmfence1,libcups2t64,libxkbcommon0,libxkbfile1,libxkbcommon-x11-0,xkb-data,fonts-liberation,fonts-dejavu-core,fonts-noto-color-emoji,adwaita-icon-theme,libnotify4,libsecret-1-0,libuuid1,libatomic1,libayatana-appindicator3-1,dbus-daemon,git
+start=/usr/share/code/code --no-sandbox --disable-gpu --ozone-platform=wayland --disable-dev-shm-usage --password-store=basic --user-data-dir=/home/.vscode-data --extensions-dir=/home/.vscode/extensions --disable-telemetry
+ram=2048
+mb=900
+schema=vscode
+teil=https://packages.microsoft.com/repos/code/pool/main/c/code/code_1.151.1-1797643246_amd64.deb 263101974 a640c30d7111d6d0bddf9e8aa3ebec9a9a541a43d2299453eb75ad77123f7d93 - 0
+icon=icon.svg 533 bdd89d904713ff2b32363352ee5c81d946893118a56ce9b010dd319e5aac7b5d
+end
 app=zahlenraten
 name=Zahlenraten
 version=1.0
@@ -194,7 +278,7 @@ kind=programm
 cat=Spiele
 color=#EA580C
 desc=Konsolen-Spiel: Errate die geheime Zahl zwischen 1 und 100 mit Tipps.
-file=zahlenraten.elf 10056 37e5c1d7a164818084a332cdd58caa34afe5674d128cfbbc6c3aff5111a3af27
+file=zahlenraten.elf 10056 eb33e403e19791bb31ca233c9254f38d9b0848d2da64922da489fead538a0b8f
 icon=icon.svg 475 dbba7ef43d743cbe36bf459c1178717c8073b0fb8fcd854b52a05f8bc1a50587
 end
 app=zufall
@@ -207,4 +291,4 @@ desc=Würfeln, Münze werfen, Zufallszahl ziehen oder jemanden aus einer Liste aus
 file=index.html 1616 acfd64265033ef480c47dcb59e923df94edf35f1e7850197cf8b67804985cbc4
 icon=icon.svg 564 b990c8a616f10cc2d39ffc9dad20c1e4fd4840dc4c64ae51bba8b8a72f7269ce
 end
-sig=31cf14c8daea1583f22a66263dc67b36dbbcb10542dbae6e67a0559e0a5d1f7fb9c752d0d9128723bb0a400e7ffc140cd5b792fde2057bcc0d61c50895b9850d
+sig=3b93af370c2675a631ed3c4e4313e71c2a95929b0549e986895f1542c8fbad1b8ea7e31d44561c99ed588ca4e62df0761e8a505958bf4099c85213fe892a9008
