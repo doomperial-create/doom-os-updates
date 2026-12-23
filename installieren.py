@@ -392,6 +392,8 @@ menuentry "$1" --class doom {
     insmod fat
     insmod loopback
     search --no-floppy --fs-uuid --set=root %(uuid)s
+    # Mit TPM wuerde GRUB die ganze Datei auf einmal laden, um sie zu messen: Arbeitsspeicher erschoepft
+    rmmod tpm
     loopback doomdisk /%(ordner)s/%(name)s
     set doom=doomdisk,msdos1
     set doom_alt=$2
@@ -418,7 +420,8 @@ def installieren(a):
     datei = os.path.join(ordner, DATEI)
     if os.path.exists(ordner):
         ende('%s gibt es schon. Updates holt DOOM OS selbst (App "DOOM Update"). '
-             'Fuer eine Neuinstallation zuerst: sudo python3 %s entfernen' % (ordner, sys.argv[0]))
+             'Startet es nicht: sudo python3 %s reparieren. '
+             'Fuer eine Neuinstallation zuerst: sudo python3 %s entfernen' % (ordner, sys.argv[0], sys.argv[0]))
     frei = shutil.disk_usage(z['mnt']).free
     reserve = 10 * GIB if not a.test else 0
     moeglich = (frei - reserve) // GIB
@@ -505,6 +508,22 @@ def installieren(a):
           'Sonst laesst DOOM OS die Platte zur Sicherheit in Ruhe.')
 
 
+def reparieren(a):
+    """Eintraege von 1.1.0 und aelter kennen "rmmod tpm" noch nicht."""
+    if os.geteuid():
+        ende('Bitte mit sudo starten: sudo python3 %s reparieren' % sys.argv[0])
+    alt = lies(GRUBD)
+    if 'loopback doomdisk' not in alt:
+        ende('DOOM OS steht hier nicht im Startmenue.')
+    if 'rmmod tpm' not in alt:
+        with open(GRUBD, 'w') as f:
+            f.write(re.sub(r'^ *loopback doomdisk', r'    rmmod tpm\n\g<0>', alt, flags=re.M) + '\n')
+    gut, text = grub_neu()
+    if not gut:
+        ende('Das Startmenue liess sich nicht erneuern:\n' + text)
+    print(gruen('Der Eintrag im Startmenue ist auf dem neuesten Stand.'))
+
+
 def weg(datei, ordner):
     if os.path.exists(datei):
         lauf('chattr', '-i', datei)
@@ -540,7 +559,7 @@ def entfernen(a):
 
 def main():
     p = argparse.ArgumentParser(description='DOOM OS neben Debian installieren')
-    p.add_argument('was', nargs='?', default='installieren', choices=['installieren', 'pruefen', 'entfernen'])
+    p.add_argument('was', nargs='?', default='installieren', choices=['installieren', 'pruefen', 'reparieren', 'entfernen'])
     p.add_argument('--groesse', type=int, metavar='GB', help='Groesse von DOOM OS in GB')
     p.add_argument('--ort', default='/', metavar='ORDNER', help='andere ext4-Partition nehmen, z. B. /home')
     p.add_argument('--ja', action='store_true', help='nicht nachfragen')
@@ -552,7 +571,7 @@ def main():
     # Fenster zugemacht oder abgeschossen: genauso aufraeumen wie bei Strg+C
     for sig in (signal.SIGHUP, signal.SIGTERM):
         signal.signal(sig, lambda *_: sys.exit(1))
-    (installieren if a.was == 'installieren' else entfernen)(a)
+    {'installieren': installieren, 'reparieren': reparieren, 'entfernen': entfernen}[a.was](a)
 
 
 if __name__ == '__main__':
