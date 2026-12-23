@@ -1,19 +1,16 @@
 doom-os-update 1
-version=1.0.0
-info=DOOM OS startet jetzt auf echten PCs und Laptops, auch neben Debian (Dual-Boot)
-info=Treiber fuer NVMe, USB (Tastatur, Maus, Sticks), Intel- und Realtek-Netzwerk
-info=Neue Konsole: fastfetch, Schriften, Farbschemas, Milchglas, Verlauf
-info=Tutorial beim ersten Start: Apps finden, installieren, im Internet surfen
-info=Claude-App startet wieder, Anmeldung laeuft ueber Chrome
-info=DoomStore mit Suche und rund 1700 Programmen, neu: Firefox, Telegram, Signal, Discord, VS Code
-info=.deb-Dateien installieren: im Browser, per Doppelklick oder mit apt install ./datei.deb
-file=boot/kernel 3375712 1d5610b35649b7ea19655784f29ce94928dd5ad9b63af95059cab73edcd8ae82
+version=1.1.0
+info=WLAN mit Intel-Karten: Netz ueber das Funk-Symbol in der Leiste waehlen
+info=WPA2, WPA3 und offene Netze, verbindet sich beim naechsten Start von selbst
+info=WLAN auch in der Einrichtung, in den Einstellungen und mit dem Befehl wlan
+file=boot/kernel 3744496 0bf5bfac88a3ffa6e87429aa57f2b3373be17ff03a11d30d99a7e5fcbafcba8f
 file=boot/doomboot 45108 dc92d98d1d0eb21e3c48a8ac76d43e468786790b056d72143450f86b6babe73f
 file=boot/doom.grub 567 c211c336aa4020b67aaca4a23332f9d9b6899d96aea6e2321bff999c0ae07a0d
+file=boot/wlan.fw 14966398 c42ff6c72131b5637e4697bd36c49e77a6e8830311d7134c081b0bfa3479bf8a
 file=boot/programme/baum.elf 9752 e2e29021db44532704e508737b82a742e0533df578407668d827b1e4a66e3d5e
 file=boot/programme/fehler.elf 9760 9af1fc7f212177f5e133fa19918fb875be456b3289233db0840ddfc017216e6e
 file=boot/programme/hallo.elf 9808 3a1847598338e77f8392ec9ad1d9f0503b620b03885c20205a21ba73a7a3d426
 file=boot/programme/rechner.elf 9744 6b4c2c125b36c2a29736e0594f49b45b018eafbe6d66da5cc44e9ad531d677d0
 file=boot/programme/tagebuch.elf 9928 2f1da3be60e462dc9098740ca765b67114215597bdfc6357d660dd27b74435e7
 file=boot/programme/zaehler.elf 9712 a62b20d80086bd4c458a55e4f8423312efd9b218dd9c1434957af5562d0a1cd8
-sig=c97b244104ef6e0a04b09dc9bf07a6c9c2e6b4d7ab39bba795b36b750794c20b149585f6def8ceda57c8e9ecb227f02ec3f02cf4bf99837665ee33502c918b0d
+sig=f2ec74ae7054025d958d4e518ab063f7c4ad90b0107de63ed0617568f7f467b771eba650d9dfd1a9b610f3d61d0cf00f4b851879b768573794d5e9e3b9438108
