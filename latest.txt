@@ -1,9 +1,9 @@
 doom-os-update 1
-version=1.1.0
-info=WLAN mit Intel-Karten: Netz ueber das Funk-Symbol in der Leiste waehlen
-info=WPA2, WPA3 und offene Netze, verbindet sich beim naechsten Start von selbst
-info=WLAN auch in der Einrichtung, in den Einstellungen und mit dem Befehl wlan
-file=boot/kernel 3744496 0bf5bfac88a3ffa6e87429aa57f2b3373be17ff03a11d30d99a7e5fcbafcba8f
+version=1.2.0
+info=Alles passt sich dem Bildschirm an: Schrift, Fenster, Leiste, Tutorial und Mauszeiger
+info=Groesse selbst waehlen: Einstellungen > Design > Anzeigegroesse
+info=Alle Fenster lassen sich groesser und kleiner ziehen, Raender sind leichter zu greifen
+file=boot/kernel 3924784 e5c0293b49787b39d096facb572cab75b213c108056eacbb32d49f9cdf3e5356
 file=boot/doomboot 45108 dc92d98d1d0eb21e3c48a8ac76d43e468786790b056d72143450f86b6babe73f
 file=boot/doom.grub 567 c211c336aa4020b67aaca4a23332f9d9b6899d96aea6e2321bff999c0ae07a0d
 file=boot/wlan.fw 14966398 c42ff6c72131b5637e4697bd36c49e77a6e8830311d7134c081b0bfa3479bf8a
@@ -13,4 +13,4 @@ file=boot/programme/hallo.elf 9808 3a1847598338e77f8392ec9ad1d9f0503b620b03885c2
 file=boot/programme/rechner.elf 9744 6b4c2c125b36c2a29736e0594f49b45b018eafbe6d66da5cc44e9ad531d677d0
 file=boot/programme/tagebuch.elf 9928 2f1da3be60e462dc9098740ca765b67114215597bdfc6357d660dd27b74435e7
 file=boot/programme/zaehler.elf 9712 a62b20d80086bd4c458a55e4f8423312efd9b218dd9c1434957af5562d0a1cd8
-sig=f2ec74ae7054025d958d4e518ab063f7c4ad90b0107de63ed0617568f7f467b771eba650d9dfd1a9b610f3d61d0cf00f4b851879b768573794d5e9e3b9438108
+sig=9b0c2629c22685c2de5fc0227577b336b20cf399ed983f3cd7494e12b00e7d40a2f881ae7d22a52227454720a776afbaf272e5b24e02b59f548564d0c7fdec04
