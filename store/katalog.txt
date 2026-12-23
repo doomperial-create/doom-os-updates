@@ -52,7 +52,7 @@ kind=programm
 cat=Spiele
 color=#15803D
 desc=Grüne Zeichen regnen wie im Film durch die Konsole. Mit einer beliebigen Taste beenden.
-file=cmatrix.elf 9800 9974320d5fcc755fafd74f2eda2ccd24a38bf024331e0846e0b0cb0b87deffc6
+file=cmatrix.elf 9800 a3ec7ea1cf6fae3b93dac9086af9341ffa982589e014dfc0f1b5d8fe2b877e27
 icon=icon.svg 547 4ce5edb88269e8fa3353f8826af1f115d9c2b52400b57628a8f84746629b06f2
 end
 app=discord
@@ -78,12 +78,12 @@ icon=icon.svg 413 4590c497e5c1ee21fde27e508048863f83fc0dd9151a87f4505eda3c8a75f0
 end
 app=drei-gewinnt
 name=Drei gewinnt
-version=1.0
+version=1.1
 kind=web
 cat=Spiele
 color=#DC2626
 desc=Kreis gegen Kreuz auf neun Feldern - gegen einen Computer, der nie schläft.
-file=index.html 3519 eb9fcefcf45a2a526dcc8baa4732397613f871bae3b7a884ecc93f8d1a8491e2
+file=index.html 3831 550ddf6b58c82671dfc9a6d4eac1f80a004f535c0eafd6134fe8e79e3fb7dda4
 icon=icon.svg 670 8eabc89bc4e4621a61043922d2d0a44c279de9ccc242e2996265dba35fe0c63d
 end
 app=firefox
@@ -121,7 +121,7 @@ kind=programm
 cat=Werkzeuge
 color=#0D9488
 desc=Konsolen-Programm: Monatskalender mit Feiertagen. Mit n und v blätterst du durch die Monate.
-file=kalender.elf 10752 02d3d425670e875e1559f9961bfa9768c33d9b4f05087cb9373ababe1a91a46f
+file=kalender.elf 10752 aa871af270a95a2302847eeb5fb3a889fb596138c28cf094dbe24beca3edd352
 icon=icon.svg 760 33e2f468947c9cdf60ed9c1516efeedd16b3715efcfae82fe3806317c624d479
 end
 app=libreoffice
@@ -203,7 +203,7 @@ kind=programm
 cat=Spiele
 color=#475569
 desc=Wer ls tippen will und sich vertippt, bekommt eine Dampflok. Danach in der Konsole einfach sl eingeben.
-file=sl.elf 11376 72da4c3585855d916c88270f7bad66d2b930fdc2083da2c9c47ca45641022749
+file=sl.elf 11384 9f4531c409da815c0abd1cd82c41afc5652d273b576eb532a678496a2703e5ff
 icon=icon.svg 691 28c8d6a0bb5ee98841bcd9dfb7526ce0f436d83ef08be62e589ffe27e620105a
 end
 app=snake
@@ -213,7 +213,7 @@ kind=programm
 cat=Spiele
 color=#16A34A
 desc=Der Klassiker in der Konsole: Steuere die Schlange mit WASD und friss die roten Punkte.
-file=snake.elf 9976 224c0575f3ed8230d6970c1ce4b3e7b2232165030fbf874a6926b5e0684cc9cb
+file=snake.elf 9992 19b5da589159a466b2c8960c769db025552f9d145d8e7e424f3f81b75ecc4cf4
 icon=icon.svg 559 9db95fce10e8e9a3187d4cecaa537a99b874d34397236039117f85675ee33574
 end
 app=spotify
@@ -278,7 +278,7 @@ kind=programm
 cat=Spiele
 color=#EA580C
 desc=Konsolen-Spiel: Errate die geheime Zahl zwischen 1 und 100 mit Tipps.
-file=zahlenraten.elf 10056 37e5c1d7a164818084a332cdd58caa34afe5674d128cfbbc6c3aff5111a3af27
+file=zahlenraten.elf 10056 eb33e403e19791bb31ca233c9254f38d9b0848d2da64922da489fead538a0b8f
 icon=icon.svg 475 dbba7ef43d743cbe36bf459c1178717c8073b0fb8fcd854b52a05f8bc1a50587
 end
 app=zufall
@@ -291,4 +291,4 @@ desc=Würfeln, Münze werfen, Zufallszahl ziehen oder jemanden aus einer Liste aus
 file=index.html 1616 acfd64265033ef480c47dcb59e923df94edf35f1e7850197cf8b67804985cbc4
 icon=icon.svg 564 b990c8a616f10cc2d39ffc9dad20c1e4fd4840dc4c64ae51bba8b8a72f7269ce
 end
-sig=b26b57127ce74f5c9260967bf3fccc9cd47a183b82a8b285d922153f38ce6976d4983bc07c3e9655936303e532ef20390887d8c04b413dbe44370fab2c717c09
+sig=3b93af370c2675a631ed3c4e4313e71c2a95929b0549e986895f1542c8fbad1b8ea7e31d44561c99ed588ca4e62df0761e8a505958bf4099c85213fe892a9008
