@@ -253,8 +253,11 @@ def pruefen(pfad):
         e.ok('Netzwerkkarte fuer Kabel')
     elif netz:
         e.warn('Fuer die Netzwerkkarte [%04x:%04x] fehlt ein Treiber. USB-Tethering vom Handy geht trotzdem' % netz[0])
-    if any(c >> 8 == 0x0280 for c, v, d in klassen):
-        e.warn('WLAN kann DOOM OS noch nicht. Internet geht ueber Kabel oder USB-Tethering vom Handy')
+    funk = [(v, d) for c, v, d in klassen if c >> 8 == 0x0280]
+    if any(v == 0x8086 for v, d in funk):
+        e.ok('Intel-WLAN (Netz in DOOM OS ueber das Funk-Symbol in der Leiste waehlen)')
+    elif funk:
+        e.warn('Fuer die WLAN-Karte [%04x:%04x] fehlt ein Treiber. Internet geht ueber Kabel oder USB-Tethering vom Handy' % funk[0])
     print()
     if e.stopp:
         print(rot('So geht es noch nicht') + ', siehe "nein" oben.')

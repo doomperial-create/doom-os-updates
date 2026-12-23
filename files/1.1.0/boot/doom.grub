@@ -1,0 +1,17 @@
+# Wird von GRUB ausgefuehrt (Eintrag "DOOM OS" im Startmenue des anderen Systems).
+# Liegt in der DOOM-Datei, DOOM Update kann es also erneuern. $doom ist die Partition darin.
+insmod multiboot2
+if [ "$grub_platform" = "pc" ]; then
+    insmod vbe
+    set gfxpayload=1920x1080x32,1600x900x32,1366x768x32,1280x1024x32,1280x800x32,1024x768x32,auto
+else
+    insmod efi_gop
+    set gfxpayload=auto
+fi
+echo "DOOM OS wird geladen ..."
+multiboot2 ($doom)/boot/doomboot
+if [ "$doom_alt" = "1" ]; then
+    module2 ($doom)/boot/kernel.alt
+else
+    module2 ($doom)/boot/kernel
+fi
